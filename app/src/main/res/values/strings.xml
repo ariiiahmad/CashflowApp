@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pencatat Keuangan</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_categories">Kategori</string>
+
+    <string name="period_day">Hari</string>
+    <string name="period_week">Minggu</string>
+    <string name="period_month">Bulan</string>
+
+    <string name="income">Pemasukan</string>
+    <string name="expense">Pengeluaran</string>
+    <string name="balance">Saldo</string>
+    <string name="closing_balance">Saldo akhir</string>
+
+    <string name="no_transactions">Belum ada transaksi</string>
+    <string name="no_history">Belum ada riwayat</string>
+
+    <string name="add_transaction">Tambah Transaksi</string>
+    <string name="edit_transaction">Ubah Transaksi</string>
+    <string name="amount">Jumlah</string>
+    <string name="category">Kategori</string>
+    <string name="date">Tanggal</string>
+    <string name="note">Catatan (opsional)</string>
+
+    <string name="add_category">Tambah kategori</string>
+    <string name="rename_category">Ubah nama kategori</string>
+    <string name="category_name">Nama kategori</string>
+
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="edit">Ubah</string>
+    <string name="back">Kembali</string>
+    <string name="previous">Sebelumnya</string>
+    <string name="next">Berikutnya</string>
+    <string name="add">Tambah</string>
+
+    <string name="delete_transaction_title">Hapus transaksi?</string>
+    <string name="delete_transaction_message">Transaksi ini akan dihapus permanen.</string>
+
+    <string name="error_name_empty">Nama tidak boleh kosong</string>
+    <string name="error_name_duplicate">Nama sudah dipakai</string>
+
+    <string name="reassign_title">Kategori masih dipakai</string>
+    <string name="reassign_message">Pilih kategori pengganti untuk transaksi yang memakai \"%1$s\".</string>
+    <string name="no_replacement">Tidak ada kategori pengganti. Tambahkan kategori lain dulu.</string>
+</resources>
