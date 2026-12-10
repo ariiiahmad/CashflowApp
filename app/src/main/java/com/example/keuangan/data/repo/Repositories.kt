@@ -13,6 +13,7 @@ import com.example.keuangan.domain.MonthSummary
 import com.example.keuangan.domain.Summary
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 import java.time.YearMonth
 
 class TransactionRepository(private val dao: TransactionDao) {
@@ -22,9 +23,18 @@ class TransactionRepository(private val dao: TransactionDao) {
     fun observeSummary(range: DateRange): Flow<Summary> =
         dao.observeSummary(range.start, range.end).map { Summary(it.income, it.expense) }
 
+    fun observeBalanceUntil(date: LocalDate): Flow<Long> = dao.observeBalanceUntil(date)
+
+    /** Newest month first; each closing balance accumulates all earlier months. */
     fun observeMonthly(): Flow<List<MonthSummary>> =
         dao.observeMonthlySummaries().map { rows ->
-            rows.map { MonthSummary(YearMonth.parse(it.month), Summary(it.income, it.expense)) }
+            var running = 0L
+            rows.asReversed()
+                .map { row ->
+                    running += row.income - row.expense
+                    MonthSummary(YearMonth.parse(row.month), Summary(row.income, row.expense), running)
+                }
+                .asReversed()
         }
 
     suspend fun getById(id: Long): TransactionEntity? = dao.getById(id)

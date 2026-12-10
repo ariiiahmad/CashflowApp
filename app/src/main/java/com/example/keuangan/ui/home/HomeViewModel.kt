@@ -20,6 +20,7 @@ data class HomeUiState(
     val period: Period = Period.DAY,
     val anchor: LocalDate = LocalDate.now(),
     val summary: Summary = Summary(0, 0),
+    val closingBalance: Long = 0,
     val groups: List<DayGroup> = emptyList(),
 )
 
@@ -34,8 +35,9 @@ class HomeViewModel(private val repository: TransactionRepository) : ViewModel()
             combine(
                 repository.observeInRange(range),
                 repository.observeSummary(range),
-            ) { transactions, summary ->
-                HomeUiState(p, a, summary, transactions.groupByDate())
+                repository.observeBalanceUntil(range.end),
+            ) { transactions, summary, closing ->
+                HomeUiState(p, a, summary, closing, transactions.groupByDate())
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())

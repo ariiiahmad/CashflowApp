@@ -22,6 +22,7 @@ class HistoryViewModel(repository: TransactionRepository) : ViewModel() {
 
 data class MonthDetailUiState(
     val summary: Summary = Summary(0, 0),
+    val closingBalance: Long = 0,
     val groups: List<DayGroup> = emptyList(),
 )
 
@@ -31,7 +32,8 @@ class MonthDetailViewModel(repository: TransactionRepository, month: YearMonth) 
     val state: StateFlow<MonthDetailUiState> = combine(
         repository.observeInRange(range),
         repository.observeSummary(range),
-    ) { transactions, summary ->
-        MonthDetailUiState(summary, transactions.groupByDate())
+        repository.observeBalanceUntil(range.end),
+    ) { transactions, summary, closing ->
+        MonthDetailUiState(summary, closing, transactions.groupByDate())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MonthDetailUiState())
 }

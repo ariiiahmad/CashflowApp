@@ -32,7 +32,8 @@ data class Summary(val income: Long, val expense: Long) {
     val balance: Long get() = income - expense
 }
 
-data class MonthSummary(val month: YearMonth, val summary: Summary)
+/** [closingBalance] is accumulated from all months up to and including [month]. */
+data class MonthSummary(val month: YearMonth, val summary: Summary, val closingBalance: Long)
 
 data class DayGroup(val date: LocalDate, val items: List<TransactionWithCategory>)
 

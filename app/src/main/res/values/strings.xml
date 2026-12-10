@@ -13,6 +13,7 @@
     <string name="income">Pemasukan</string>
     <string name="expense">Pengeluaran</string>
     <string name="balance">Saldo</string>
+    <string name="closing_balance">Saldo akhir</string>
 
     <string name="no_transactions">Belum ada transaksi</string>
     <string name="no_history">Belum ada riwayat</string>

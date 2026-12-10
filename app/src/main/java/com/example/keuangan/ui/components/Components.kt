@@ -88,19 +88,33 @@ fun LazyListScope.transactionGroups(groups: List<DayGroup>, onClick: (Long) -> U
 }
 
 @Composable
-fun SummaryCard(summary: Summary, modifier: Modifier = Modifier) {
+fun SummaryCard(summary: Summary, closingBalance: Long, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            SummaryItem(stringResource(R.string.income), summary.income, incomeColor())
-            SummaryItem(stringResource(R.string.expense), summary.expense, expenseColor())
-            SummaryItem(
-                stringResource(R.string.balance),
-                summary.balance,
-                if (summary.balance >= 0) incomeColor() else expenseColor(),
-            )
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                SummaryItem(stringResource(R.string.income), summary.income, incomeColor())
+                SummaryItem(stringResource(R.string.expense), summary.expense, expenseColor())
+                SummaryItem(
+                    stringResource(R.string.balance),
+                    summary.balance,
+                    if (summary.balance >= 0) incomeColor() else expenseColor(),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.closing_balance), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    CurrencyFormatter.format(closingBalance),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (closingBalance >= 0) incomeColor() else expenseColor(),
+                )
+            }
         }
     }
 }

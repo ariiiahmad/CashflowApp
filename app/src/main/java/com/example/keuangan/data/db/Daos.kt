@@ -30,6 +30,15 @@ interface TransactionDao {
     )
     fun observeSummary(start: LocalDate, end: LocalDate): Flow<SummaryRow>
 
+    /** Accumulated balance (income - expense) of every transaction up to and including [end]. */
+    @Query(
+        """
+        SELECT COALESCE(SUM(CASE WHEN type = 'INCOME' THEN amountRupiah ELSE -amountRupiah END), 0)
+        FROM transactions WHERE date <= :end
+        """,
+    )
+    fun observeBalanceUntil(end: LocalDate): Flow<Long>
+
     @Query(
         """
         SELECT substr(date, 1, 7) AS month,

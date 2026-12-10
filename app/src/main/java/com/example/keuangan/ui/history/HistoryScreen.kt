@@ -16,6 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -23,6 +24,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -62,7 +64,7 @@ fun HistoryScreen(onMonthClick: (String) -> Unit) {
             else -> LazyColumn(Modifier.fillMaxSize().padding(padding)) {
                 items(list, key = { it.month.toString() }) { item ->
                     val balanceColor =
-                        if (item.summary.balance >= 0) incomeColor() else expenseColor()
+                        if (item.closingBalance >= 0) incomeColor() else expenseColor()
                     ListItem(
                         modifier = Modifier.clickable { onMonthClick(item.month.toString()) },
                         headlineContent = { Text(DateFormatter.month(item.month)) },
@@ -81,7 +83,13 @@ fun HistoryScreen(onMonthClick: (String) -> Unit) {
                             }
                         },
                         trailingContent = {
-                            Text(CurrencyFormatter.format(item.summary.balance), color = balanceColor)
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(
+                                    stringResource(R.string.closing_balance),
+                                    style = MaterialTheme.typography.labelSmall,
+                                )
+                                Text(CurrencyFormatter.format(item.closingBalance), color = balanceColor)
+                            }
                         },
                     )
                     HorizontalDivider()
@@ -117,7 +125,7 @@ fun MonthDetailScreen(month: String, onBack: () -> Unit, onEdit: (Long) -> Unit)
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
-            item { SummaryCard(state.summary, Modifier.padding(16.dp)) }
+            item { SummaryCard(state.summary, state.closingBalance, Modifier.padding(16.dp)) }
             if (state.groups.isEmpty()) {
                 item { EmptyState(stringResource(R.string.no_transactions)) }
             } else {

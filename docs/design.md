@@ -30,6 +30,7 @@ An offline Android app to record income (e.g. salary) and expenses (e.g. groceri
 | R6 | History screen lists months (newest first) with income, expense, and balance per month. Selecting a month shows its transactions grouped by date. |
 | R7 | All data persists locally across app restarts. |
 | R8 | UI text is Indonesian; amounts formatted as `Rp 1.500.000`. |
+| R9 | Every summary also shows **Saldo akhir**: the balance accumulated from all transactions since the beginning up to the end of the selected period or month. History shows it per month. |
 
 ## 3. Technology
 
@@ -151,7 +152,7 @@ observeByType(type): Flow<List<Category>>
 insert, update, delete
 ```
 
-Balance = income − expense, computed in the domain layer (`Summary`).
+Balance = income − expense, computed in the domain layer (`Summary`). Saldo akhir (closing balance) = income − expense over all transactions with `date <= periodEnd` (`observeBalanceUntil`). In the monthly history it is the running total of month balances, oldest to newest.
 
 ## 8. Screens and Navigation
 

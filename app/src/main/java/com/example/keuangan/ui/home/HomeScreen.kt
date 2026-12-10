@@ -82,7 +82,7 @@ fun HomeScreen(onAdd: () -> Unit, onEdit: (Long) -> Unit) {
                 )
             }
             item {
-                SummaryCard(state.summary, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                SummaryCard(state.summary, state.closingBalance, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             }
             if (state.groups.isEmpty()) {
                 item { EmptyState(stringResource(R.string.no_transactions)) }
